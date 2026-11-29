@@ -44,6 +44,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: build the pages under test
+        run: npm run build
       - name: run the suite
         run: ENGINE=${{ matrix.engine }} node tests/e2e.mjs
       - name: keep the browser log on failure

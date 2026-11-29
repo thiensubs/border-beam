@@ -196,14 +196,23 @@ npm test                             # ENGINE=webkit npm test for the other engi
 node scripts/check-versions.mjs
 ```
 
-## Deploy
+## Build the files a CDN needs
 
 ```bash
-node build-oneshot.mjs && node build-source.mjs
-cp border-beam.js border-beam-oneshot.html border-beam-source.html border-beam-cover.png \
-   ../tgsearch/telegram/miniapp/s/
-cd ../tgsearch/telegram && npm run deploy
+npm run build        # node build-oneshot.mjs && node build-source.mjs
 ```
+
+Four files come out, and nothing else ships:
+
+| file | served as | what it is |
+|---|---|---|
+| `border-beam.js` | the library | the only file a consumer loads |
+| `border-beam-oneshot.html` | the demo | self-contained — the library is inlined |
+| `border-beam-source.html` | the source page | the listing and the SHA-256 of `border-beam.js` |
+| `border-beam-cover.png` | `og:image` | 1200×630 preview for link cards |
+
+Upload the four side by side: the source page's hash check and the `og:` tags assume they share one
+directory. The demo address near the top of this file is one deployment of exactly these files.
 
 ## What this does not claim
 
