@@ -21,8 +21,11 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const LOCAL_PW = path.join(HERE, '..', 'node_modules/playwright');
 const PW = process.env.PLAYWRIGHT_PATH
-  || '/Users/thiensubs/Documents/KIMI_NIM/aicook_engine/node_modules/playwright';
+  || (fs.existsSync(LOCAL_PW) ? LOCAL_PW
+    : '/Users/thiensubs/Documents/KIMI_NIM/aicook_engine/node_modules/playwright');
 const { chromium, webkit } = require(PW);
 const ENGINE = process.env.ENGINE || 'chromium';
 
@@ -204,9 +207,15 @@ const SAFARI_SKIP = new Set(['retina dpr 1 vs 2', 'reduce motion', 'demo page fu
 async function run() {
   const { server, port } = await serve();
   const base = `http://127.0.0.1:${port}`;
+  // Linux CI has no GPU: SwiftShader keeps WebGL working, and recent Chrome
+  // needs the explicit "unsafe" opt-in for it.
+  const CHROME_ARGS = process.platform === 'linux'
+    ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-webgl',
+       '--ignore-gpu-blocklist']
+    : ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist'];
   const browser = ENGINE === 'safari' ? null : ENGINE === 'webkit'
     ? await webkit.launch()
-    : await chromium.launch({ args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist'] });
+    : await chromium.launch({ args: CHROME_ARGS });
   console.log(browser ? `engine: ${ENGINE} ${browser.version()}` : 'engine: safari (WebDriver)');
 
   const tests = {

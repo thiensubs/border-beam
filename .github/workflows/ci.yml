@@ -1,0 +1,56 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: build + versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: both pages build
+        run: |
+          node build-oneshot.mjs
+          node build-source.mjs
+          test -s border-beam-oneshot.html
+          test -s border-beam-source.html
+      - name: one version everywhere
+        run: node scripts/check-versions.mjs
+
+  e2e:
+    name: e2e (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    env:
+      PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: run the suite
+        run: ENGINE=${{ matrix.engine }} node tests/e2e.mjs
+      - name: keep the browser log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-${{ matrix.engine }}
+          path: |
+            /tmp/*.png
+          if-no-files-found: ignore

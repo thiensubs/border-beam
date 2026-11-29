@@ -1,0 +1,17 @@
+{
+  "name": "border-beam",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "A comet of light that follows any element's rounded border. One file, no dependencies.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build-oneshot.mjs && node build-source.mjs",
+    "test": "node tests/e2e.mjs",
+    "test:webkit": "ENGINE=webkit node tests/e2e.mjs",
+    "check:versions": "node scripts/check-versions.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

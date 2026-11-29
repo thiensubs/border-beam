@@ -1,5 +1,7 @@
 # border-beam
 
+[![checks](https://github.com/thiensubs/border-beam/actions/workflows/ci.yml/badge.svg)](https://github.com/thiensubs/border-beam/actions/workflows/ci.yml)
+
 A shiny icing that runs around any box you like. One file, no helpers to install.
 
 It is a faithful web copy of [ismnoiet/border-beam-ios](https://github.com/ismnoiet/border-beam-ios)
@@ -7,8 +9,13 @@ It is a faithful web copy of [ismnoiet/border-beam-ios](https://github.com/ismno
 
 - **40 KB** raw, **13 KB** gzipped — measured, not estimated.
 
-Source lives here: **github.com/thiensubs/border-beam**. The demo it references:
-**app8601830087.tgcloud.ai/s/border-beam-oneshot.html**.
+Source lives here: **github.com/thiensubs/border-beam**.
+
+**Demo — open it on a phone.** The address, in a block you can copy:
+
+```
+https://app8601830087.tgcloud.ai/s/border-beam-oneshot
+```
 - Day / night / auto, following the system.
 - Handles many beams at once. Browsers only allow ~16 live WebGL contexts, so the library keeps its
   own budget (see *The math*, step 6) and recycles instead of dying.
@@ -169,6 +176,25 @@ What it covers, each because it broke once:
 - the page does not scroll sideways at 390 px
 - the copy button writes the URL
 - the MATH section and the kitchen wording are present
+
+## CI
+
+Every push and pull request runs `.github/workflows/ci.yml`:
+
+- **static** — both pages build from source, and `VERSION`, `border-beam.js`, `package.json` and the
+  newest `CHANGELOG.md` heading must all carry the same number.
+- **e2e (chromium)** and **e2e (webkit)** — the full 50-check suite, with Playwright pinned in
+  `package-lock.json`. The runner has no GPU, so Chromium runs on SwiftShader and the suite still
+  reads real pixels.
+
+The same commands locally:
+
+```bash
+npm ci
+npx playwright install chromium      # or webkit
+npm test                             # ENGINE=webkit npm test for the other engine
+node scripts/check-versions.mjs
+```
 
 ## Deploy
 
