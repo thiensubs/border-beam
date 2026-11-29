@@ -60,16 +60,21 @@ Live demo (all the examples, tap-to-copy snippets, and this math with pictures):
 
 ## Which spoon for which soup
 
+Each row is that row's beam, recorded from this library:
+
 | what you cook | trail · style | plate · shape | sprinkles · palette |
 |---|---|---|---|
-| an input that lights while you type | `large` | `rounded(16)` | `aurora` |
-| a pricing or feature card | `large` | `rounded(28)` | `sunset` |
-| a prompt box or chat composer | `large` + `rightToLeft` | `rounded(26)` | `spectrum` |
-| an avatar or tiny control (square!) | `small` | `circle` | `neon` |
-| a pill button | `small` | `capsule` | `sunset` |
-| a search field underlined | `line` | `capsule` | `aurora` |
-| a toast or status chip | `large` | `capsule` | `single(#40d980)` |
-| a slow “still working” ring | `large` | `rounded(24)` | `silver` (speed 0.5) |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/input.gif" width="180" height="76" alt="the input beam"><br>an input that lights while you type | `large` | `rounded(16)` | `aurora` |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/card.gif" width="180" height="76" alt="the card beam"><br>a pricing or feature card | `large` | `rounded(28)` | `sunset` |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/composer.gif" width="180" height="76" alt="the composer beam"><br>a prompt box or chat composer | `large` + `rightToLeft` | `rounded(26)` | `spectrum` |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/avatar.gif" width="180" height="76" alt="the avatar beam"><br>an avatar or tiny control (square!) | `small` | `circle` | `neon` |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/button.gif" width="180" height="76" alt="the button beam"><br>a pill button | `small` | `capsule` | `sunset` |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/search.gif" width="180" height="76" alt="the search beam"><br>a search field underlined | `line` | `capsule` | `aurora` |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/toast.gif" width="180" height="76" alt="the toast beam"><br>a toast or status chip | `large` | `capsule` | `single(#40d980)` |
+| <img src="https://raw.githubusercontent.com/thiensubs/border-beam/main/previews/ring.gif" width="180" height="76" alt="the ring beam"><br>a slow “still working” ring | `large` | `rounded(24)` | `silver` (speed 0.5) |
+
+(Previews are 180×76 GIFs in [`previews/`](previews), about 120 KB for all eight. Regenerate with
+`npm run previews` — needs `ffmpeg`.)
 
 ## The math, for small cooks
 
