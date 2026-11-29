@@ -148,8 +148,9 @@ const html = `<!doctype html>
   <ul>
     <li>Not a security audit. The hash proves the file did not change; it says nothing about whether
     the code is good.</li>
-    <li>Not a git history yet. There is no public repository for the port at the time of writing;
-    this page is the canonical source.</li>
+    <li>History, issues and releases live in the repository:
+    <a href="https://github.com/thiensubs/border-beam">github.com/thiensubs/border-beam</a>. This
+    page exists for the hash check, not as a second home for the code.</li>
     <li>Not minified on purpose — 13 KB gzipped is small enough to read.</li>
   </ul>
 </section>

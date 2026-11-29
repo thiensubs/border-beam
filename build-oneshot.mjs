@@ -66,7 +66,6 @@ const CDN = "https://app8601830087.tgcloud.ai/s";
 const LINKS = [
   { label: "The cookbook — one script tag", url: `${CDN}/border-beam.js` },
   { label: "This whole plate — open it directly", url: `${CDN}/border-beam-oneshot.html` },
-  { label: "The source — every line, and the hash to check it", url: `${CDN}/border-beam-source.html` },
 ];
 
 const linkRows = LINKS.map((l, i) => `
