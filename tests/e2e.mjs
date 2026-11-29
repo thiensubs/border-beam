@@ -36,6 +36,17 @@ const results = [];
 const check = (name, ok, detail = '') => results.push({ name, ok: !!ok, detail });
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
 
+/* Poll instead of sleeping: a CI runner is slower than a laptop, and a fixed
+ * wait turns a correct page into a flaky failure. */
+async function waitFor(fn, ms = 4000, step = 100) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    if (await fn()) return true;
+    await new Promise((r) => setTimeout(r, step));
+  }
+  return false;
+}
+
 /* ------------------------------------------------------------------ *
  * A tiny server: static files from the repo + generated pages, so the
  * page is a real origin (file:// blocks the clipboard and some APIs).
@@ -272,7 +283,7 @@ async function run() {
       const p = await shot(browser, base + '/__t/e');
       const before = await p.evaluate(SAMPLE, '#b');
       await p.evaluate(() => document.getElementById('b').setAttribute('active', 'true'));
-      await p.waitForTimeout(1300);
+      await waitFor(async () => (await p.evaluate(SAMPLE, '#b')).alpha > 0.4);
       const after = await p.evaluate(SAMPLE, '#b');
       check('active=false holds no context', before.glc === false, JSON.stringify(before.glc));
       check('active=true lights up', after.lit > 200 && after.alpha > 0.4, `lit=${after.lit} alpha=${after.alpha}`);
@@ -283,12 +294,17 @@ async function run() {
     async 'focus field lights on focus'() {
       const p = await shot(browser, base + '/border-beam-oneshot.html', { wait: 900 });
       await p.evaluate(() => document.getElementById('fb').scrollIntoView({ block: 'center' }));
-      await p.waitForTimeout(400);
+      // Wait until the scheduler has SEEN the element: until then setActive() has
+      // nothing to resume, and a slow runner would measure an empty canvas.
+      await waitFor(() => p.evaluate(() => {
+        const c = document.getElementById('fb').__bbctrl;
+        return !!(c && c._visible);
+      }));
       const off = await p.evaluate(SAMPLE, '#fb');
       // WebDriver has no focus(); typing into the field focuses it as a user would,
       // which also proves the field takes text.
       if (p.type) await p.type('#em', 'a'); else await p.focus('#em');
-      await p.waitForTimeout(1100);
+      await waitFor(async () => (await p.evaluate(SAMPLE, '#fb')).alpha > 0.5);
       const on = await p.evaluate(SAMPLE, '#fb');
       await p.evaluate(() => document.getElementById('em').blur());
       await p.waitForTimeout(400);
