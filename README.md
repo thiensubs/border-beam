@@ -8,6 +8,9 @@ It is a faithful web copy of [ismnoiet/border-beam-ios](https://github.com/ismno
 (MIT), redrawn for the browser. One pass on the graphics card. No helpers, no fonts, no images.
 
 - **40 KB** raw, **13 KB** gzipped — measured, not estimated.
+- Day / night / auto, following the system.
+- Handles many beams at once. Browsers only allow ~16 live WebGL contexts, so the library keeps its
+  own budget (see *The math*, step 6) and recycles instead of dying.
 
 Source lives here: **github.com/thiensubs/border-beam**.
 
@@ -16,9 +19,6 @@ Source lives here: **github.com/thiensubs/border-beam**.
 ```
 https://app8601830087.tgcloud.ai/s/border-beam-oneshot
 ```
-- Day / night / auto, following the system.
-- Handles many beams at once. Browsers only allow ~16 live WebGL contexts, so the library keeps its
-  own budget (see *The math*, step 6) and recycles instead of dying.
 
 ## Put it on a page
 
