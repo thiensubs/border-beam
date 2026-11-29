@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Border beam — multi-scene video showcase + live intensity</title>
+<script src="https://app8601830087.tgcloud.ai/s/border-beam.js"></script>
+<style>
+  html, body { margin: 0; background: #0b0f14; }
+  body {
+    color: #d6dbe0; font: 13px/1.5 -apple-system, system-ui, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .header { display: flex; align-items: center; gap: 10px; opacity: .7; }
+  /* The video is the hero: the showcase content itself, no widget covering it. */
+  video {
+    display: block; width: 420px; border-radius: 16px;
+    background: #000; outline: none;
+  }
+  .demo { display: flex; align-items: stretch; gap: 22px; }
+  border-beam { display: inline-flex; align-items: center; }
+  .sample {
+    padding: 16px 22px; border-radius: 16px; background: #161b22; color: #9fc6ff;
+    font: 12px/1.4 -apple-system, system-ui, sans-serif; white-space: nowrap;
+  }
+  .controls { display: flex; flex-direction: column; }
+  /* Stretches to the demo row height, so the track spans the same top-to-bottom
+     extent as the sample card. Up = more intensity. */
+  input[type="range"] {
+    flex: 1; min-height: 0; writing-mode: vertical-lr; direction: rtl;
+    width: 24px; accent-color: #8fd3e8;
+  }
+  output { font-variant-numeric: tabular-nums; }
+  .caption { opacity: .6; letter-spacing: .02em; }
+  code { color: #9fc6ff; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="header">intensity <output id="ivalue">0.50</output></div>
+  <video controls muted loop playsinline autoplay preload="metadata" width="420"
+         src="https://app8601830087.tgcloud.ai/s/beam-showcase@1.0.0.mp4">
+    <source src="https://app8601830087.tgcloud.ai/s/beam-showcase@1.0.0.webm">
+  </video>
+  <div class="demo">
+    <border-beam style="large" shape="rounded(16)" palette="silver"
+                 intensity="0.5" speed="0.8" glow="8" active="true">
+      <div class="sample">border-beam widget</div>
+    </border-beam>
+    <div class="controls">
+      <input id="intensity" type="range" min="0" max="100" value="50">
+    </div>
+  </div>
+  <p class="caption">the video shows 6 beam cases · drag the slider to change the widget's <code>intensity</code> live</p>
+</div>
+<script>
+  const beam = document.querySelector('border-beam');
+  const slider = document.getElementById('intensity');
+  const out = document.getElementById('ivalue');
+
+  function apply(value) {
+    const v = (+value / 100).toFixed(2);
+    beam.setAttribute('intensity', v);
+    out.textContent = v;
+  }
+  slider.addEventListener('input', () => apply(slider.value));
+
+  // Optional: ?i=0..100 sets the intensity on load (also used for headless checks).
+  const fromQuery = new URLSearchParams(location.search).get('i');
+  if (fromQuery != null) {
+    const value = Math.max(0, Math.min(100, +fromQuery || 0));
+    slider.value = value;
+    apply(value);
+  }
+</script>
+</body>
+</html>
