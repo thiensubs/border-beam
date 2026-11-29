@@ -36,6 +36,10 @@ Or ice a cake you already baked:
 BorderBeam.wrap(document.querySelector(".card"), { palette: "aurora", shape: "rounded(16)" });
 ```
 
+> There is an unrelated package called `border-beam` on npm. This library is **not** that one and
+> is not published to npm: install it with the script tag above, or from the tarball attached to the
+> [latest release](https://github.com/thiensubs/border-beam/releases/latest).
+
 Live demo (all the examples, tap-to-copy snippets, and this math with pictures):
 <https://app8601830087.tgcloud.ai/s/border-beam-oneshot.html>
 
@@ -122,6 +126,8 @@ beams → 13 contexts, none lost.
 | `tests/e2e.mjs` | 50 end-to-end checks over real pixels; Chromium, WebKit, or Safari |
 | `border-beam.INTERNAL.md` | every number on the demo page, and the command that produced it |
 | `examples/demo.html` | the smallest possible page that uses the library |
+| `previews/*.gif` | eight short loops, one per row of the matrix — rendered from the real library |
+| `build-previews.mjs` | regenerates those GIFs (needs `ffmpeg` on PATH) |
 
 ```bash
 node build-oneshot.mjs     # → border-beam-oneshot.html

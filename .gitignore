@@ -3,3 +3,4 @@ border-beam-oneshot.html
 border-beam-source.html
 node_modules/
 .DS_Store
+*.tgz

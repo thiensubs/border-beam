@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import zlib from "node:zlib";
 
+const CDN = "https://app8601830087.tgcloud.ai/s";
 const lib = fs.readFileSync(new URL("./border-beam.js", import.meta.url), "utf8");
 
 // Sizes are measured from the file at build time, never typed in by hand.
@@ -29,21 +30,22 @@ const barRows = BARS.map((b) => `
 
 // Use case -> the exact attributes. Each snippet is tap-to-copy.
 const WHEN = [
-  ["An input that lights up while you type", 'style="large" shape="rounded(16)" palette="aurora"'],
-  ["A pricing, promo or feature card", 'style="large" shape="rounded(28)" palette="sunset"'],
-  ["A prompt box or chat composer (reverse sweep)", 'style="large" shape="rounded(26)" palette="spectrum" direction="rightToLeft"'],
-  ["An avatar or tiny control (keep the element square)", 'style="small" shape="circle" palette="neon"'],
-  ["A pill button or CTA", 'style="small" shape="capsule" palette="sunset"'],
-  ["A search field with an underline sweep", 'style="line" shape="capsule" palette="aurora"'],
-  ["A toast or status chip in one colour", 'style="large" shape="capsule" palette="single(#40d980)"'],
-  ["A slow, subtle “still working” ring", 'style="large" shape="rounded(24)" palette="silver" speed="0.5"'],
+  ["An input that lights up while you type", 'style="large" shape="rounded(16)" palette="aurora"', "input"],
+  ["A pricing, promo or feature card", 'style="large" shape="rounded(28)" palette="sunset"', "card"],
+  ["A prompt box or chat composer (reverse sweep)", 'style="large" shape="rounded(26)" palette="spectrum" direction="rightToLeft"', "composer"],
+  ["An avatar or tiny control (keep the element square)", 'style="small" shape="circle" palette="neon"', "avatar"],
+  ["A pill button or CTA", 'style="small" shape="capsule" palette="sunset"', "button"],
+  ["A search field with an underline sweep", 'style="line" shape="capsule" palette="aurora"', "search"],
+  ["A toast or status chip in one colour", 'style="large" shape="capsule" palette="single(#40d980)"', "toast"],
+  ["A slow, subtle “still working” ring", 'style="large" shape="rounded(24)" palette="silver" speed="0.5"', "ring"],
 ];
-const whenRows = WHEN.map(([use, attrs]) => {
+const whenRows = WHEN.map(([use, attrs, slug]) => {
   const parts = {};
   attrs.replace(/(\w+)="([^"]*)"/g, (_, k, v) => { parts[k] = v; });
   return `
       <tr class="mrow" data-copy="${attrs.replace(/"/g, "&quot;")}">
-        <td class="use">${use}</td>
+        <td class="use"><img class="pv" src="previews/${slug}.gif" alt=""
+          width="180" height="76" loading="lazy" decoding="async">${use}</td>
         <td class="v">${parts.style || ""}</td>
         <td class="v">${parts.shape || ""}</td>
         <td class="v">${parts.palette || ""}</td>
@@ -62,7 +64,6 @@ const T = (...sets) => `
     <div class="tagrow">${sets.map((set) =>
       Object.keys(set).map((k) => attrTag(k, set[k])).join("")).join("")}</div>`;
 
-const CDN = "https://app8601830087.tgcloud.ai/s";
 const LINKS = [
   { label: "The cookbook — one script tag", url: `${CDN}/border-beam.js` },
   { label: "This whole plate — open it directly", url: `${CDN}/border-beam-oneshot.html` },
@@ -173,6 +174,9 @@ const html = `<!doctype html>
   .matrix td{padding:9px 12px 9px 0;border-bottom:1px solid var(--border);vertical-align:middle}
   .matrix tr:last-child td{border-bottom:0}
   .matrix .use{color:var(--text);min-width:150px}
+  .matrix .pv{display:block;width:140px;height:auto;border-radius:8px;margin:0 0 8px;
+              background:#0b0e14}
+  @media (max-width:520px){ .matrix .pv{width:112px} }
   .matrix .v{font:11.5px/1.4 ui-monospace,SFMono-Regular,monospace;color:var(--code);
              white-space:nowrap}
   .matrix .a{width:1%;text-align:right;padding-right:0;color:var(--dim);font-size:12px}
@@ -180,11 +184,22 @@ const html = `<!doctype html>
   .matrix .mrow:active td{background:var(--code-bg)}
   .matrix .mrow.copied td{background:var(--ok-bg)}
   .matrix .mrow.copied .cp{color:var(--ok-fg)}
-  @media (max-width:520px){
-    .matrix{font-size:11.5px}
-    .matrix th,.matrix td{padding-right:8px}
-    .matrix .use{min-width:118px}
-    .matrix .v{font-size:10.5px}
+  /* On a phone the four-column table would push the last column off-screen, so
+     each row becomes a card: picture, intent, then the three values as chips. */
+  @media (max-width:560px){
+    .matrix thead{display:none}
+    .matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:auto}
+    .matrix tr{padding:14px 0;border-bottom:1px solid var(--border)}
+    .matrix tr:last-child{border-bottom:0}
+    .matrix td{padding:0;border:0}
+    .matrix .pv{width:138px;margin:0 0 9px}
+    .matrix .use{min-width:0;margin:0 0 2px}
+    .matrix .v{display:inline-block;margin:7px 6px 0 0;padding:3px 8px;border-radius:6px;
+               background:var(--code-bg);font-size:11px}
+    .matrix .a{display:none}
+  }
+  @media (min-width:561px){
+    .matrix .pv{margin:0 0 8px}
   }
   .legend{margin:14px 0 10px;padding-top:12px;border-top:1px solid var(--border);
           font-size:11.5px;line-height:1.75;color:var(--dim)}

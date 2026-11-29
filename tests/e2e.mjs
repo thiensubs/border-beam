@@ -449,6 +449,27 @@ async function run() {
       await p.__ctx.close();
     },
 
+    /* Every row of the matrix shows the thing it describes. */
+    async 'matrix previews load'() {
+      const p = await shot(browser, base + '/border-beam-oneshot.html', { wait: 800 });
+      await p.evaluate(() => document.querySelector('#matrix').scrollIntoView());
+      const rows = await p.evaluate(async () => {
+        const imgs = [...document.querySelectorAll('.matrix .pv')];
+        await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => {
+          i.addEventListener('load', r, { once: true });
+          i.addEventListener('error', r, { once: true });
+        }))));
+        return imgs.map((i) => ({
+          src: i.getAttribute('src'), w: i.naturalWidth, h: i.naturalHeight,
+        }));
+      });
+      const broken = rows.filter((r) => !r.w);
+      check('previews: one per matrix row', rows.length === 8, `${rows.length} previews`);
+      check('previews: every gif decodes', broken.length === 0,
+        broken.map((b) => b.src).join(' ') || rows.map((r) => `${r.w}x${r.h}`).join(' '));
+      await p.__ctx.close();
+    },
+
     async 'html tag balance'() {
       const html = fs.readFileSync(path.join(ROOT, 'border-beam-oneshot.html'), 'utf8');
       for (const tag of ['div', 'section', 'main', 'header', 'pre', 'table', 'ul']) {

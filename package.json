@@ -1,12 +1,27 @@
 {
-  "name": "border-beam",
+  "name": "@thiensubs/border-beam",
   "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "A comet of light that follows any element's rounded border. One file, no dependencies.",
   "license": "MIT",
+  "author": "An Vo Tien",
+  "homepage": "https://app8601830087.tgcloud.ai/s/border-beam-oneshot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thiensubs/border-beam.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thiensubs/border-beam/issues"
+  },
+  "keywords": ["border", "beam", "glow", "webgl", "shader", "animation", "shadow-dom", "zero-dependencies"],
+  "files": ["border-beam.js", "README.md", "LICENSE", "CHANGELOG.md", "VERSION"],
+  "exports": { ".": "./border-beam.js" },
+  "browser": "./border-beam.js",
+  "engines": { "node": ">=18" },
   "scripts": {
     "build": "node build-oneshot.mjs && node build-source.mjs",
+    "previews": "node build-previews.mjs",
     "test": "node tests/e2e.mjs",
     "test:webkit": "ENGINE=webkit node tests/e2e.mjs",
     "check:versions": "node scripts/check-versions.mjs"
